@@ -570,6 +570,12 @@ a:hover { color: var(--ink); }
   justify-content: space-between;
   gap: 1rem;
 }
+.footer-link {
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.footer-link:hover { color: var(--ink); }
 .footer-loc { display: inline-flex; align-items: center; gap: 0.35rem; }
 
 /* ─── Skip link ─────────────────────────────────── */
