@@ -5,6 +5,35 @@ import Icon from "../../components/Icon.astro";
 
 const title = "Jio WiFi not working? Fixes for JioFiber and AirFiber";
 const description = "Jio WiFi shows connected but nothing loads? Step by step fixes for JioFiber, AirFiber and JioFi, plus a one click Chrome option.";
+const pageUrl = "https://arverma.dev/guides/jio-wifi-not-working/";
+
+const faqItems = [
+  {
+    question: "Why does my JioFiber say connected but nothing loads?",
+    answer:
+      "This usually happens when the router goes idle and does not wake up, or when the fiber link is down. Check the PON light on the router. If it is red or off, the fiber cable is disconnected.",
+  },
+  {
+    question: "What is the difference between JioFiber and JioAirFiber?",
+    answer:
+      "JioFiber uses a physical fiber cable. JioAirFiber connects to Jio's 5G network wirelessly. JioAirFiber works in areas where fiber is not available yet.",
+  },
+  {
+    question: "How do I check my JioFiber plan status?",
+    answer:
+      "Open the MyJio app, go to your JioFiber connection, and check the plan details. If your plan has expired, recharge it in the app or on the Jio website.",
+  },
+  {
+    question: "What does the PON light mean?",
+    answer:
+      "PON stands for Passive Optical Network. If the PON light is green, the fiber link is working. If it is red or off, the fiber cable is disconnected or there is a network issue.",
+  },
+  {
+    question: "Will WiFi Hammer work with JioFiber?",
+    answer:
+      "Yes. WiFi Hammer works with any broadband or router, including JioFiber and JioAirFiber. It wakes a stuck connection when pages will not load even though WiFi says connected.",
+  },
+];
 
 const jsonLd = [
   {
@@ -13,8 +42,20 @@ const jsonLd = [
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
       { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
-      { "@type": "ListItem", position: 3, name: "Jio WiFi not working", item: "https://arverma.dev/guides/jio-wifi-not-working/" },
+      { "@type": "ListItem", position: 3, name: "Jio WiFi not working", item: pageUrl },
     ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   },
 ];
 ---
@@ -119,41 +160,12 @@ const jsonLd = [
 
       <h2 class="guide-h2"><Icon name="help-circle" size={16} />FAQ</h2>
       <div class="faq-list">
-        <div class="faq-item">
-          <h3 class="faq-q">Why does my JioFiber say connected but nothing loads?</h3>
-          <p class="faq-a">
-            This usually happens when the router goes idle and does not wake up, or when the fiber link is down. 
-            Check the PON light on the router. If it is red or off, the fiber cable is disconnected.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q">What is the difference between JioFiber and JioAirFiber?</h3>
-          <p class="faq-a">
-            JioFiber uses a physical fiber cable. JioAirFiber connects to Jio's 5G network wirelessly. JioAirFiber 
-            works in areas where fiber is not available yet.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q">How do I check my JioFiber plan status?</h3>
-          <p class="faq-a">
-            Open the MyJio app, go to your JioFiber connection, and check the plan details. If your plan has expired, 
-            recharge it in the app or on the Jio website.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q">What does the PON light mean?</h3>
-          <p class="faq-a">
-            PON stands for Passive Optical Network. If the PON light is green, the fiber link is working. 
-            If it is red or off, the fiber cable is disconnected or there is a network issue.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q">Will WiFi Hammer work with JioFiber?</h3>
-          <p class="faq-a">
-            Yes. WiFi Hammer works with any broadband or router, including JioFiber and JioAirFiber. It wakes a stuck 
-            connection when pages will not load even though WiFi says connected.
-          </p>
-        </div>
+        {faqItems.map((item) => (
+          <div class="faq-item">
+            <h3 class="faq-q">{item.question}</h3>
+            <p class="faq-a">{item.answer}</p>
+          </div>
+        ))}
       </div>
 
       <div class="guide-related">

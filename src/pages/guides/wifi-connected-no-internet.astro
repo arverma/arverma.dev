@@ -5,6 +5,30 @@ import Icon from "../../components/Icon.astro";
 
 const title = "WiFi connected but no internet: 8 fixes that work";
 const description = "Connected to WiFi but nothing loads? Check these 8 things in order, from a quick restart to router lights, DNS and a stuck connection.";
+const pageUrl = "https://arverma.dev/guides/wifi-connected-no-internet/";
+
+const faqItems = [
+  {
+    question: "Why does my WiFi show connected but pages will not load?",
+    answer:
+      "Your device can reach the router, but the router cannot reach the internet. This is usually a stuck connection, a DNS issue, or a problem between the router and the ISP.",
+  },
+  {
+    question: "How do I know if the problem is my device or the router?",
+    answer:
+      "Check if other devices can load pages. If only one device has the problem, restart that device. If every device shows connected but nothing loads, the router or ISP link is the issue.",
+  },
+  {
+    question: "What does the LOS light mean on my fiber router?",
+    answer:
+      "LOS stands for Loss of Signal. If the LOS light is on or blinking red, the fiber cable is disconnected or damaged. Check the cable connections and call your ISP if it looks fine.",
+  },
+  {
+    question: "Will WiFi Hammer make my internet faster?",
+    answer:
+      "No. WiFi Hammer wakes a stuck connection. It does not increase bandwidth or speed up a slow connection.",
+  },
+];
 
 const jsonLd = [
   {
@@ -13,8 +37,20 @@ const jsonLd = [
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
       { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
-      { "@type": "ListItem", position: 3, name: "WiFi connected but no internet", item: "https://arverma.dev/guides/wifi-connected-no-internet/" },
+      { "@type": "ListItem", position: 3, name: "WiFi connected but no internet", item: pageUrl },
     ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   },
 ];
 ---
@@ -110,33 +146,12 @@ const jsonLd = [
 
       <h2 class="guide-h2"><Icon name="help-circle" size={16} />FAQ</h2>
       <div class="faq-list">
-        <div class="faq-item">
-          <h3 class="faq-q">Why does my WiFi show connected but pages will not load?</h3>
-          <p class="faq-a">
-            Your device can reach the router, but the router cannot reach the internet. This is usually a stuck connection, 
-            a DNS issue, or a problem between the router and the ISP.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q">How do I know if the problem is my device or the router?</h3>
-          <p class="faq-a">
-            Check if other devices can load pages. If only one device has the problem, restart that device. 
-            If every device shows connected but nothing loads, the router or ISP link is the issue.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q">What does the LOS light mean on my fiber router?</h3>
-          <p class="faq-a">
-            LOS stands for Loss of Signal. If the LOS light is on or blinking red, the fiber cable is disconnected 
-            or damaged. Check the cable connections and call your ISP if it looks fine.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3 class="faq-q">Will WiFi Hammer make my internet faster?</h3>
-          <p class="faq-a">
-            No. WiFi Hammer wakes a stuck connection. It does not increase bandwidth or speed up a slow connection.
-          </p>
-        </div>
+        {faqItems.map((item) => (
+          <div class="faq-item">
+            <h3 class="faq-q">{item.question}</h3>
+            <p class="faq-a">{item.answer}</p>
+          </div>
+        ))}
       </div>
 
       <div class="guide-related">
