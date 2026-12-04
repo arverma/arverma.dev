@@ -1,0 +1,464 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GuideBreadcrumb from "../../components/GuideBreadcrumb.astro";
+import Icon from "../../components/Icon.astro";
+
+const title = "JioFiber router lights meaning: Power, PON, LOS, Internet";
+const description =
+  "What JioFiber router lights mean for Power, PON, LOS and Internet, plus what to do when a light is off, red or blinking.";
+const pageUrl = "https://arverma.dev/guides/jio-fiber-router-lights/";
+
+const faqItems = [
+  {
+    question: "What does a red LOS light mean on JioFiber?",
+    answer:
+      "LOS means Loss of Signal. Red or blinking usually means the fiber signal is missing. Check that the fiber cable is firmly seated and not sharply bent, then restart. If it stays red, call Jio.",
+  },
+  {
+    question: "PON is blinking but LOS is off. Is that normal?",
+    answer:
+      "PON blinking usually means the gateway is still trying to register on the fiber network. Give it a few minutes. If it never settles, reseat the fiber plug and restart. Check your model's label for the exact blink meaning.",
+  },
+  {
+    question: "Internet light is off but PON looks fine. What next?",
+    answer:
+      "The fiber link may be up while the WAN or account path is not. Check plan status in MyJio, then open 192.168.29.1 and look at Internet or WAN status. Restart the gateway and wait a few minutes.",
+  },
+  {
+    question: "All lights look fine but pages will not load. Why?",
+    answer:
+      "The radio link can be up while the connection is idle or DNS is stuck. See the Jio WiFi not working guide for the full checklist. WiFi Hammer can wake a stuck idle session. It does not make the plan faster.",
+  },
+  {
+    question: "Do JioAirFiber lights mean the same thing?",
+    answer:
+      "No. JioAirFiber has no fiber cable, so PON and LOS do not apply the same way. Use the Jio WiFi not working guide for AirFiber signal checks.",
+  },
+];
+
+const howtoSteps = [
+  {
+    name: "Read the lights",
+    text: "Note which labels are on: Power, PON or Fiber, LOS, Internet or WAN, WiFi, LAN, and Phone if present. Compare with the label on your model.",
+  },
+  {
+    name: "Fix fiber warnings first",
+    text: "If LOS is red or PON will not settle, reseat the fiber connector, avoid sharp bends, restart the gateway, and wait a few minutes for a stable status light.",
+  },
+  {
+    name: "Check plan and WAN",
+    text: "If PON looks fine but Internet is off, confirm an active plan in MyJio and check WAN status at 192.168.29.1.",
+  },
+  {
+    name: "Call Jio if needed",
+    text: "If lights stay wrong after a cable check and restart, call 1800-896-9999 or use MyJio Help. Tell them which lights are on.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: pageUrl,
+    dateModified: "2026-12-04",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: title,
+    description,
+    step: howtoSteps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
+      { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
+      { "@type": "ListItem", position: 3, name: "JioFiber router lights", item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <article class="section guide-page">
+    <GuideBreadcrumb current="JioFiber router lights" />
+    <p class="section-label"><Icon name="book-open" size={14} />Guide</p>
+    <h1 class="guide-title">JioFiber router lights meaning: Power, PON, LOS, Internet</h1>
+
+    <div class="guide-content">
+      <p class="guide-lead">
+        JioFiber gateways do not all use the same LED panel. Some show separate Power, PON, LOS and Internet lamps.
+        Newer home gateways often use one status LED that goes red, green blinking, then green stable.
+        Read the labels on your unit first, then use the table below as a usual guide.
+      </p>
+
+      <h2 class="guide-h2" id="lights-table"><Icon name="activity" size={16} />Lights table</h2>
+      <p>
+        Jio's own user guide treats a red or green-blinking home gateway LED as a problem state, and green stable as
+        healthy after a restart. Exact colours still vary by model, so match this to your sticker or leaflet.
+      </p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Light</th>
+              <th scope="col">Usual healthy state</th>
+              <th scope="col">Off, red or blinking usually means</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Power</th>
+              <td>On while the gateway has power.</td>
+              <td>No power, loose adapter, or a dead socket. Try another outlet.</td>
+            </tr>
+            <tr>
+              <th scope="row">PON / Fiber</th>
+              <td>Steady when the fiber link is up.</td>
+              <td>Still registering, loose fiber plug, or no optical link. Wait a few minutes, then reseat the cable.</td>
+            </tr>
+            <tr>
+              <th scope="row">LOS</th>
+              <td>Off when the optical signal is fine.</td>
+              <td>Loss of Signal. Red or blinking usually means a cut, bend, loose connector, or area outage.</td>
+            </tr>
+            <tr>
+              <th scope="row">Internet / WAN</th>
+              <td>On when the gateway has a working WAN path.</td>
+              <td>No IP from Jio, expired plan, or upstream issue. Check MyJio and 192.168.29.1.</td>
+            </tr>
+            <tr>
+              <th scope="row">WiFi 2.4 / 5 GHz</th>
+              <td>On when that band is broadcasting.</td>
+              <td>Band disabled in settings, or radio off after a change. Turn WiFi back on in the admin page or MyJio.</td>
+            </tr>
+            <tr>
+              <th scope="row">LAN</th>
+              <td>On or blinking when a wired device is linked.</td>
+              <td>No Ethernet device, bad cable, or wrong port.</td>
+            </tr>
+            <tr>
+              <th scope="row">Phone / VoIP</th>
+              <td>On when landline or voice service is ready, if your plan includes it.</td>
+              <td>Voice not provisioned, RJ11 loose, or service issue. Confirm landline is on your plan.</td>
+            </tr>
+            <tr>
+              <th scope="row">USB</th>
+              <td>On when a USB device is detected, if your model has this port.</td>
+              <td>Nothing plugged in, or the stick is not recognised. Not needed for basic internet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="guide-h2" id="pon-los"><Icon name="wrench" size={16} />PON blinking or LOS red</h2>
+      <p>
+        Jio's troubleshooting steps start with the fiber cable: keep it firmly connected and avoid sharp bends behind
+        the gateway. A bend can kill the link or cut speed.
+      </p>
+      <p>
+        Reseat the connector carefully. Restart the home gateway. Wait about 3 to 5 minutes for the status LED to go
+        green stable, as Jio documents for no-internet cases. If LOS stays red, it is usually a fiber cut, a damaged
+        patch cord, or an outage outside the house. That needs Jio, not more button presses.
+      </p>
+
+      <h2 class="guide-h2" id="internet-off"><Icon name="globe" size={16} />Internet off while PON looks fine</h2>
+      <p>
+        Fiber can be up while the account or WAN path is not. Open MyJio and confirm the plan is active.
+        Then open
+        <a href="http://192.168.29.1" target="_blank" rel="noopener noreferrer">192.168.29.1<span class="sr-only"> (opens in new tab)</span></a>
+        and check Internet or WAN status. If it shows disconnected, restart and wait a couple of minutes.
+        If it still fails, call Jio and ask them to check authentication from their side.
+      </p>
+
+      <h2 class="guide-h2" id="wifi-off"><Icon name="wifi" size={16} />WiFi light off</h2>
+      <p>
+        A dark WiFi lamp usually means that band is disabled in settings, not that the fiber is down.
+        Turn WiFi back on in the gateway admin page or through MyJio device settings.
+        Some models also use a WPS button for quick pairing. A short WPS press is for pairing, not for fixing fiber.
+      </p>
+
+      <h2 class="guide-h2" id="all-lights-on"><Icon name="zap" size={16} />All lights on but no internet</h2>
+      <p>
+        If Power, PON and Internet look healthy but pages still will not load, follow the full checklist in
+        <a href="/guides/jio-wifi-not-working/">Jio WiFi not working</a>.
+        When the link is only stuck idle, <a href="/projects/wifi-hammer/">WiFi Hammer</a> can wake it with one click.
+        It does not make the connection faster and it does not reset the router.
+      </p>
+
+      <h2 class="guide-h2" id="restart"><Icon name="refresh-cw" size={16} />Safe restart order</h2>
+      <p>
+        If you have a separate ONT and a router, power both off. Wait about 30 seconds. Power the ONT first and wait
+        until its fiber lights settle. Then power the router and wait a couple of minutes.
+      </p>
+      <p>
+        If everything is one home gateway, power that unit off, wait, power on, and give it a few minutes for a stable
+        status light. Jio also suggests restarting now and then so the gateway can pick up software updates.
+      </p>
+
+      <h2 class="guide-h2" id="call-jio"><Icon name="phone" size={16} />When to call Jio</h2>
+      <p>Call when LOS stays red, PON never settles, Internet stays off after a plan check, or the gateway will not power on.</p>
+      <ul>
+        <li>Call <strong>1800-896-9999</strong> (any phone, 24/7).</li>
+        <li>WhatsApp <strong>70005 70005</strong>.</li>
+        <li>MyJio: Help, then chat, or run diagnostics under JioCare.</li>
+      </ul>
+      <p>
+        Tell them which lights are on or red, that you reseated the fiber and restarted, and whether MyJio shows an
+        active plan. That gets you past the first script faster.
+      </p>
+
+      <h2 class="guide-h2" id="airfiber-note"><Icon name="info" size={16} />JioAirFiber lights differ</h2>
+      <p>
+        JioAirFiber has no fiber drop into the home, so PON and LOS do not map the same way. For AirFiber signal checks
+        and the wider fix order, use the <a href="/guides/jio-wifi-not-working/">Jio WiFi not working guide</a>.
+      </p>
+
+      <h2 class="guide-h2"><Icon name="help-circle" size={16} />FAQ</h2>
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <div class="faq-item">
+            <h3 class="faq-q">{item.question}</h3>
+            <p class="faq-a">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="guide-related">
+        <h3 class="guide-related-title">Related guides</h3>
+        <ul class="guide-related-list">
+          <li>
+            <a href="/guides/jio-wifi-not-working/"
+              ><Icon name="arrow-right" size={14} />Jio WiFi not working? Fixes for JioFiber and AirFiber</a
+            >
+          </li>
+          <li>
+            <a href="/guides/jiofi-not-working/"
+              ><Icon name="arrow-right" size={14} />JioFi not working? Fixes for connected but no internet</a
+            >
+          </li>
+          <li>
+            <a href="/guides/wifi-connected-no-internet/"
+              ><Icon name="arrow-right" size={14} />WiFi connected but no internet: 8 fixes that work</a
+            >
+          </li>
+          <li>
+            <a href="/guides/airtel-wifi-not-working/"
+              ><Icon name="arrow-right" size={14} />Airtel WiFi not working? Fixes for Xstream Fiber</a
+            >
+          </li>
+          <li>
+            <a href="/guides/airtel-router-reset/"
+              ><Icon name="arrow-right" size={14} />How to reset Airtel Xstream Fiber router (and what the lights mean)</a
+            >
+          </li>
+          <li>
+            <a href="/projects/wifi-hammer/"><Icon name="arrow-right" size={14} />WiFi Hammer Chrome extension</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .guide-page {
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+
+  .guide-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0.5rem 0 1.5rem 0;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .guide-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .guide-lead {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  .guide-content p {
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  .guide-content ul {
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  .guide-content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .guide-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .guide-content a:hover {
+    color: var(--accent-2);
+  }
+
+  .guide-h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+  }
+
+  .guide-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+  }
+
+  .guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .guide-table th,
+  .guide-table td {
+    padding: 0.75rem 0.85rem;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.55;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .guide-table thead th {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    background: var(--surface);
+  }
+
+  .guide-table tbody th {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    width: 7.5rem;
+  }
+
+  .guide-table tbody td {
+    color: var(--ink-2);
+  }
+
+  .guide-table tbody tr:last-child th,
+  .guide-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .faq-item {
+    padding: 1rem;
+    background: var(--surface);
+    border-radius: 0.5rem;
+  }
+
+  .faq-q {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: var(--ink);
+  }
+
+  .faq-a {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .guide-related {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border-radius: 0.5rem;
+  }
+
+  .guide-related-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    color: var(--ink);
+  }
+
+  .guide-related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .guide-related-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .guide-related-list a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .guide-title {
+      font-size: 1.5rem;
+    }
+
+    .guide-table tbody th {
+      white-space: normal;
+    }
+  }
+</style>

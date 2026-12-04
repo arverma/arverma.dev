@@ -1,0 +1,394 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GuideBreadcrumb from "../../components/GuideBreadcrumb.astro";
+import Icon from "../../components/Icon.astro";
+
+const title = "JioFi not working? Fixes for connected but no internet";
+const description =
+  "JioFi shows connected but nothing loads? Check battery, SIM, signal, data balance, admin page, restart vs reset, and when to call Jio.";
+const pageUrl = "https://arverma.dev/guides/jiofi-not-working/";
+
+const faqItems = [
+  {
+    question: "Why does my JioFi say connected but nothing loads?",
+    answer:
+      "Usually the SIM has no data left, the daily limit is hit, the signal is too weak, or the device went idle. Check MyJio for balance, look at the signal light, then restart the JioFi.",
+  },
+  {
+    question: "How do I open the JioFi admin page?",
+    answer:
+      "Connect to the JioFi WiFi, turn off mobile data on your phone, then open jiofi.local.html or 192.168.225.1 in a browser. Default login is often administrator for both username and password. Check the sticker or label under the battery for your model.",
+  },
+  {
+    question: "Should I restart or factory reset my JioFi?",
+    answer:
+      "Restart first by powering off or removing the battery briefly. Factory reset only if you forgot the WiFi or admin password, or a restart did not help. A reset wipes your custom WiFi name and password.",
+  },
+  {
+    question: "What do the JioFi lights mean?",
+    answer:
+      "Most models show battery, network signal, and WiFi status. Exact colours and blink patterns differ by model, so use the LED chart in your JioFi manual or the label on the device.",
+  },
+  {
+    question: "When should I replace my JioFi or SIM?",
+    answer:
+      "If the device will not charge or power on after a known-good cable and adapter, the hardware may be failing. If signal is fine on another phone with the same SIM but dead on the JioFi, the device is the weak link. If every device fails and MyJio shows SIM issues, ask Jio about a SIM swap.",
+  },
+];
+
+const howtoSteps = [
+  {
+    name: "Quick checks",
+    text: "Confirm battery has charge, the Jio SIM is seated, signal bars look usable, and MyJio shows data balance left.",
+  },
+  {
+    name: "Restart the JioFi",
+    text: "Power the device off, or remove the battery for about 30 seconds, then power it back on and wait for the lights to settle.",
+  },
+  {
+    name: "Check the admin page",
+    text: "Connect to JioFi WiFi, open jiofi.local.html or 192.168.225.1, and review signal, connected devices, and network status.",
+  },
+  {
+    name: "Factory reset only if needed",
+    text: "Use the Reset pin hole or the Power plus WPS method printed for your model. Reconnect with the WiFi details on the sticker under the battery.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: pageUrl,
+    dateModified: "2026-12-04",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: title,
+    description,
+    step: howtoSteps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
+      { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
+      { "@type": "ListItem", position: 3, name: "JioFi not working", item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <article class="section guide-page">
+    <GuideBreadcrumb current="JioFi not working" />
+    <p class="section-label"><Icon name="book-open" size={14} />Guide</p>
+    <h1 class="guide-title">JioFi not working? Fixes for connected but no internet</h1>
+
+    <div class="guide-content">
+      <p class="guide-lead">
+        Your phone joins the JioFi hotspot, but pages will not load. Start with battery, SIM, signal and data balance.
+        Then restart. Factory reset only if you still cannot get online or you forgot the passwords.
+      </p>
+      <p>
+        On a home fiber router instead of a pocket hotspot, use the
+        <a href="/guides/jio-wifi-not-working/">Jio WiFi not working guide</a>.
+      </p>
+
+      <h2 class="guide-h2" id="quick-checks"><Icon name="smartphone" size={16} />Quick checks</h2>
+      <ul>
+        <li>Battery: charge it with the cable that came with the device, or plug in USB power and try again.</li>
+        <li>SIM: power off, reseat the Jio SIM firmly, then power on. JioFi needs an activated Jio SIM.</li>
+        <li>Signal: look at the signal or network light. Move near a window if bars look weak.</li>
+        <li>Data balance: open MyJio and check plan, daily limit and remaining data. Recharge if it is empty.</li>
+      </ul>
+
+      <h2 class="guide-h2" id="lights"><Icon name="activity" size={16} />What JioFi lights usually mean</h2>
+      <p>
+        Most JioFi units show battery, signal and WiFi status. Colours and blink patterns differ by model.
+        Use this as a usual guide, then check the LED chart in your manual (Jio hosts model PDFs under JioFi LED help).
+      </p>
+      <ul>
+        <li><strong>Battery:</strong> Shows charge level or charging. If it stays dark while plugged in, try another cable and socket.</li>
+        <li><strong>Signal / network:</strong> Shows mobile network strength. Weak or off usually means poor coverage or a SIM that is not registered.</li>
+        <li><strong>WiFi:</strong> Shows the hotspot radio is on. If this is off, devices will not see the network.</li>
+      </ul>
+
+      <h2 class="guide-h2" id="connected-no-internet"><Icon name="wifi" size={16} />Connected but no internet</h2>
+      <p>
+        WiFi only links your phone to the JioFi. Internet still needs a live mobile data path. Check these in order:
+      </p>
+      <ul>
+        <li>Data used up or plan expired in MyJio.</li>
+        <li>Daily high-speed limit finished (many plans slow down or stop useful browsing after the daily cap).</li>
+        <li>APN or network mode changed in the admin page. Leave defaults unless Jio asked you to change them.</li>
+        <li>Too many devices on the hotspot. Disconnect extras and retry. Your model manual lists the device limit.</li>
+      </ul>
+      <p>
+        If lights look fine and pages still hang, the hotspot may be idle. I built
+        <a href="/projects/wifi-hammer/">WiFi Hammer</a> for that stuck state. It wakes the connection with one click.
+        It does not make internet faster, and it does not reset the JioFi.
+      </p>
+
+      <h2 class="guide-h2" id="admin-page"><Icon name="settings" size={16} />Admin page</h2>
+      <p>
+        Connect to the JioFi WiFi first. On a phone, turn off mobile data so the browser stays on the hotspot.
+        Open
+        <a href="http://jiofi.local.html" target="_blank" rel="noopener noreferrer">jiofi.local.html<span class="sr-only"> (opens in new tab)</span></a>
+        or
+        <a href="http://192.168.225.1" target="_blank" rel="noopener noreferrer">192.168.225.1<span class="sr-only"> (opens in new tab)</span></a>.
+      </p>
+      <p>
+        Login is usually <code>administrator</code> / <code>administrator</code> on stock firmware. Some builds use
+        <code>admin</code>. The WiFi password is on the sticker or under the battery cover. Check your model label if
+        the defaults fail.
+      </p>
+
+      <h2 class="guide-h2" id="restart-vs-reset"><Icon name="refresh-cw" size={16} />Restart vs reset</h2>
+      <p>
+        Restart for everyday stuck WiFi. Power the JioFi off, or remove the battery for about 30 seconds, then power on
+        and wait for the lights to settle.
+      </p>
+      <p>
+        Factory reset wipes custom WiFi name, WiFi password and admin changes. Models differ. Some have a Reset pin hole.
+        Some ask you to hold Power and WPS together. Hold for the time printed in your model leaflet, then wait for the reboot.
+        Reconnect using the defaults on the sticker under the battery.
+      </p>
+
+      <h2 class="guide-h2" id="not-charging"><Icon name="zap" size={16} />Not charging or not turning on</h2>
+      <p>
+        Reseat the battery. Try the original charger and cable. Try another USB port or wall adapter.
+        If the battery light never moves and the unit stays dead, the battery or the device may need replacement.
+        Do not keep forcing a swollen battery.
+      </p>
+
+      <h2 class="guide-h2" id="replace"><Icon name="wrench" size={16} />When to replace the device or SIM</h2>
+      <p>
+        Replace the JioFi when it will not power on, will not charge, or drops every few minutes after a reset and a known-good SIM.
+        Ask Jio about a SIM swap when MyJio shows SIM or activation problems, or when the same SIM works fine in a phone
+        but the hotspot still has no network light.
+      </p>
+
+      <h2 class="guide-h2" id="support"><Icon name="phone" size={16} />Jio support</h2>
+      <p>If none of the above work, contact Jio:</p>
+      <ul>
+        <li>Call <strong>1800-896-9999</strong> (any phone).</li>
+        <li>Use MyJio: Help, then chat or raise a ticket.</li>
+        <li>
+          Visit the
+          <a href="https://www.jio.com/help/contact-us" target="_blank" rel="noopener noreferrer"
+            >Jio Contact Us page<span class="sr-only"> (opens in new tab)</span></a
+          >.
+        </li>
+      </ul>
+      <p>
+        Tell them it is a JioFi hotspot, which lights are on, and whether MyJio shows data left.
+        That skips a few basic questions.
+      </p>
+
+      <h2 class="guide-h2"><Icon name="help-circle" size={16} />FAQ</h2>
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <div class="faq-item">
+            <h3 class="faq-q">{item.question}</h3>
+            <p class="faq-a">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="guide-related">
+        <h3 class="guide-related-title">Related guides</h3>
+        <ul class="guide-related-list">
+          <li>
+            <a href="/guides/jio-wifi-not-working/"
+              ><Icon name="arrow-right" size={14} />Jio WiFi not working? Fixes for JioFiber and AirFiber</a
+            >
+          </li>
+          <li>
+            <a href="/guides/jio-fiber-router-lights/"
+              ><Icon name="arrow-right" size={14} />JioFiber router lights meaning: Power, PON, LOS, Internet</a
+            >
+          </li>
+          <li>
+            <a href="/guides/wifi-connected-no-internet/"
+              ><Icon name="arrow-right" size={14} />WiFi connected but no internet: 8 fixes that work</a
+            >
+          </li>
+          <li>
+            <a href="/guides/airtel-wifi-not-working/"
+              ><Icon name="arrow-right" size={14} />Airtel WiFi not working? Fixes for Xstream Fiber</a
+            >
+          </li>
+          <li>
+            <a href="/guides/airtel-router-reset/"
+              ><Icon name="arrow-right" size={14} />How to reset Airtel Xstream Fiber router (and what the lights mean)</a
+            >
+          </li>
+          <li>
+            <a href="/projects/wifi-hammer/"><Icon name="arrow-right" size={14} />WiFi Hammer Chrome extension</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .guide-page {
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+
+  .guide-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0.5rem 0 1.5rem 0;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .guide-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .guide-lead {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  .guide-content p {
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  .guide-content ul {
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  .guide-content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .guide-content code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    background: var(--surface);
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+  }
+
+  .guide-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .guide-content a:hover {
+    color: var(--accent-2);
+  }
+
+  .guide-h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .faq-item {
+    padding: 1rem;
+    background: var(--surface);
+    border-radius: 0.5rem;
+  }
+
+  .faq-q {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: var(--ink);
+  }
+
+  .faq-a {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .guide-related {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border-radius: 0.5rem;
+  }
+
+  .guide-related-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    color: var(--ink);
+  }
+
+  .guide-related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .guide-related-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .guide-related-list a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .guide-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>
