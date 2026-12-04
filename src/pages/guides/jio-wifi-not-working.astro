@@ -41,24 +41,20 @@ const jsonLd = [
         network over the air. It works in areas where fiber is not available.
       </p>
       <p>
-        JioFi is a portable WiFi hotspot device. It uses a SIM card and connects to the mobile network. 
-        If you have a JioFi, most of this guide still applies, but check the JioFi battery and SIM first.
+        JioFi is a portable WiFi hotspot device. It uses a SIM card and connects to the mobile network.
+        For battery, SIM, admin page and reset steps, see
+        <a href="/guides/jiofi-not-working/">JioFi not working</a>.
       </p>
 
       <h2 class="guide-h2"><Icon name="activity" size={16} />Lights and what they mean</h2>
       <p>
-        On a JioFiber router, look for these lights:
+        On JioFiber, start with Power, PON or Fiber, LOS and Internet. A red LOS or a PON light that will not settle
+        usually points to the fiber cable. For the full light table and what to tell support, see
+        <a href="/guides/jio-fiber-router-lights/">JioFiber router lights meaning</a>.
       </p>
-      <ul>
-        <li><strong>Power:</strong> Should be solid green. If off, check the power cable.</li>
-        <li><strong>PON or Fiber:</strong> Should be solid green. If off or red, the fiber cable is disconnected 
-        or there is a network issue. Check the fiber cable at the back of the router and where it enters your home.</li>
-        <li><strong>LAN or WiFi:</strong> Should be solid or blinking green when devices are connected.</li>
-      </ul>
       <p>
-        On JioAirFiber, the lights work differently because there is no fiber cable. Check the 5G signal light. 
-        If it is red or blinking, the router is not getting a good 5G signal. Move the router closer to a window 
-        or higher up.
+        On JioAirFiber, the lights work differently because there is no fiber cable. Check the 5G signal light.
+        If it is red or blinking, move the router closer to a window or higher up.
       </p>
 
       <h2 class="guide-h2"><Icon name="settings" size={16} />192.168.29.1 router page</h2>
@@ -163,8 +159,11 @@ const jsonLd = [
       <div class="guide-related">
         <h3 class="guide-related-title">Related guides</h3>
         <ul class="guide-related-list">
+          <li><a href="/guides/jiofi-not-working/"><Icon name="arrow-right" size={14} />JioFi not working? Fixes for connected but no internet</a></li>
+          <li><a href="/guides/jio-fiber-router-lights/"><Icon name="arrow-right" size={14} />JioFiber router lights meaning: Power, PON, LOS, Internet</a></li>
           <li><a href="/guides/wifi-connected-no-internet/"><Icon name="arrow-right" size={14} />WiFi connected but no internet: 8 fixes that work</a></li>
           <li><a href="/guides/airtel-wifi-not-working/"><Icon name="arrow-right" size={14} />Airtel WiFi not working? Fixes for Xstream Fiber</a></li>
+          <li><a href="/guides/airtel-router-reset/"><Icon name="arrow-right" size={14} />How to reset Airtel Xstream Fiber router (and what the lights mean)</a></li>
           <li><a href="/projects/wifi-hammer/"><Icon name="arrow-right" size={14} />WiFi Hammer Chrome extension</a></li>
         </ul>
       </div>

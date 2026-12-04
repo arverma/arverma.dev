@@ -1,0 +1,470 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GuideBreadcrumb from "../../components/GuideBreadcrumb.astro";
+import Icon from "../../components/Icon.astro";
+
+const title = "How to reset Airtel Xstream Fiber router (and what the lights mean)";
+const description =
+  "Restart vs factory reset for Airtel Xstream Fiber, safe restart order, pin-hole reset, and what each front-panel light means.";
+const pageUrl = "https://arverma.dev/guides/airtel-router-reset/";
+
+const faqItems = [
+  {
+    question: "Should I restart or factory reset my Airtel router?",
+    answer:
+      "Restart first. A restart clears a stuck connection without wiping settings. Use a factory reset only when you forgot the WiFi password, the admin login, or a restart and cable check did not help.",
+  },
+  {
+    question: "What do I lose if I factory reset an Airtel Xstream Fiber router?",
+    answer:
+      "You usually lose the WiFi name and password, plus any custom settings. PPPoE or ISP login details may also clear. Airtel often has to reconfigure the router from their side after a factory reset.",
+  },
+  {
+    question: "How do I log in after resetting the Airtel router?",
+    answer:
+      "Connect to the default WiFi name printed on the router sticker, then open 192.168.1.1 in a browser. Username is usually admin. The default password is on the same sticker.",
+  },
+  {
+    question: "What do the lights on an Airtel Xstream Fiber router mean?",
+    answer:
+      "Power shows the device is on. PON means the fiber link is up. LOS means loss of signal. Internet means the WAN link is working. WiFi and LAN show wireless and wired device activity. Exact colours vary by model, so check the label on yours.",
+  },
+  {
+    question: "My Airtel router will not turn on. What should I check?",
+    answer:
+      "Check the power adapter is firmly plugged into the wall and the router. Try another socket. If the Power light stays off, call Airtel on 121 or use the Airtel Thanks app. The adapter or the router may need a replacement.",
+  },
+];
+
+const howtoSteps = [
+  {
+    name: "Decide restart or factory reset",
+    text: "Restart for everyday stuck WiFi. Factory reset only if you need to wipe settings or recover a forgotten password.",
+  },
+  {
+    name: "Safe restart",
+    text: "If you have a separate ONT, power it off first. Power off the router. Wait about 30 seconds. Power on the ONT, wait for its lights to settle, then power on the router and wait a couple of minutes.",
+  },
+  {
+    name: "Factory reset with the pin hole",
+    text: "Find the Reset pin hole on the back. With the router powered on, press and hold with a pin. Hold for the time printed on the label or in the model leaflet, then release and wait for the router to reboot.",
+  },
+  {
+    name: "Log in at 192.168.1.1",
+    text: "Join the default WiFi from the sticker. Open 192.168.1.1. Sign in with the default admin details on the sticker. Set a new WiFi name and password. Call Airtel if internet does not come back.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: pageUrl,
+    dateModified: "2026-12-04",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: title,
+    description,
+    step: howtoSteps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
+      { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
+      { "@type": "ListItem", position: 3, name: "Airtel router reset", item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <article class="section guide-page">
+    <GuideBreadcrumb current="Airtel router reset" />
+    <p class="section-label"><Icon name="book-open" size={14} />Guide</p>
+    <h1 class="guide-title">How to reset Airtel Xstream Fiber router (and what the lights mean)</h1>
+
+    <div class="guide-content">
+      <p class="guide-lead">
+        Stuck WiFi on Airtel Xstream Fiber usually needs a clean restart, not a full wipe.
+        This guide covers when to restart, when to factory reset, what the front lights mean,
+        and what to do if the router will not power on.
+      </p>
+
+      <h2 class="guide-h2" id="restart-vs-reset"><Icon name="wrench" size={16} />Restart vs factory reset</h2>
+      <p>
+        A restart powers the router off and on. Your WiFi name, password, and ISP settings stay as they are.
+        Use this first when pages stop loading or the connection feels stuck.
+      </p>
+      <p>
+        A factory reset wipes the router back to defaults. Use it only when you forgot the WiFi or admin password,
+        someone changed settings and broke the link, or a normal restart did not help after you checked the cables.
+      </p>
+
+      <h2 class="guide-h2" id="safe-restart"><Icon name="refresh-cw" size={16} />Safe restart order</h2>
+      <p>
+        If you have a separate ONT (the small box where the fiber comes in), restart that first.
+        Power it off, wait about 30 seconds, then power it back on and wait until its lights settle.
+      </p>
+      <p>
+        Then turn off the Airtel router. Wait about 30 seconds. Turn it back on and give it a couple of minutes
+        for the lights to stabilize. That order lets the fiber link come up before the router asks for internet.
+      </p>
+      <p>
+        If the router and ONT are one box, just power that unit off, wait, and power it on again.
+      </p>
+
+      <h2 class="guide-h2" id="factory-reset"><Icon name="shield" size={16} />Factory reset with the pin hole</h2>
+      <p>
+        Look for a small hole labeled Reset on the back of the router. Keep the router powered on.
+        Press and hold with a paper clip or pin. Hold for the time printed on the sticker or in the leaflet for your model.
+        Times differ by model, so do not guess from a random video. Release and wait for the reboot to finish.
+      </p>
+      <p>
+        After a factory reset you usually lose:
+      </p>
+      <ul>
+        <li>Your WiFi name and password (they fall back to the defaults on the sticker)</li>
+        <li>PPPoE or other ISP login details that were saved on the router</li>
+        <li>Any custom admin password or advanced settings you set</li>
+      </ul>
+      <p>
+        Airtel may need to reconfigure the connection from their side after this. If internet does not return
+        once the default WiFi is up, call them before you keep poking at settings.
+      </p>
+
+      <h2 class="guide-h2" id="admin-login"><Icon name="settings" size={16} />Log in at 192.168.1.1 after reset</h2>
+      <p>
+        Join the default WiFi network printed on the router sticker. On a phone or laptop, open a browser and go to
+        <a href="http://192.168.1.1" target="_blank" rel="noopener noreferrer">192.168.1.1<span class="sr-only"> (opens in new tab)</span></a>.
+      </p>
+      <p>
+        Username is usually <code>admin</code>. The password is on the same sticker. Change the WiFi name and password
+        to something you will remember, then save. If the admin page will not open, confirm you are on the router WiFi
+        and not on mobile data.
+      </p>
+
+      <h2 class="guide-h2" id="light-meanings"><Icon name="activity" size={16} />What the front-panel lights mean</h2>
+      <p>
+        Labels and colours vary by Airtel model. Use this as a usual guide, then check the print on your unit.
+      </p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Light</th>
+              <th scope="col">What it usually means</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Power</th>
+              <td>Router has power. If this is off, check the adapter and wall socket first.</td>
+            </tr>
+            <tr>
+              <th scope="row">PON</th>
+              <td>Fiber link to the network is up. Off or wrong colour usually means a cable or line issue.</td>
+            </tr>
+            <tr>
+              <th scope="row">LOS</th>
+              <td>
+                Loss of Signal. A red LOS light means the fiber signal is missing.
+                See the <a href="/guides/airtel-wifi-not-working/">Airtel WiFi not working guide</a> for the fix steps.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Internet</th>
+              <td>WAN or internet path is up. Off after a long wait often means account, config, or upstream trouble.</td>
+            </tr>
+            <tr>
+              <th scope="row">WiFi</th>
+              <td>Wireless radio is on. Blinking usually means devices are using WiFi.</td>
+            </tr>
+            <tr>
+              <th scope="row">LAN</th>
+              <td>A device is linked on an Ethernet port. Useful when you are testing with a cable.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="guide-h2" id="not-turning-on"><Icon name="zap" size={16} />Router not turning on</h2>
+      <p>
+        If no lights come on, reseat the power adapter at both ends. Try another wall socket.
+        Avoid cheap multi-plugs that already feel warm. If Power stays dark on a known-good socket,
+        the adapter or the router may have failed. That is an Airtel hardware call, not a settings problem.
+      </p>
+
+      <h2 class="guide-h2" id="call-airtel"><Icon name="phone" size={16} />When to call Airtel</h2>
+      <p>
+        Call support when a restart did not help, LOS or PON still looks wrong after you checked the fiber plug,
+        the router will not power on, or internet stays down after a factory reset.
+      </p>
+      <ul>
+        <li>Call <strong>121</strong> from your Airtel mobile number.</li>
+        <li>Use the Airtel Thanks app: Help, then chat or raise a broadband ticket.</li>
+        <li>
+          Visit the
+          <a href="https://www.airtel.in/broadband/contact-us" target="_blank" rel="noopener noreferrer"
+            >Airtel Contact Us page<span class="sr-only"> (opens in new tab)</span></a
+          >.
+        </li>
+      </ul>
+      <p>
+        Tell them what you already tried: restart order, cable check, or factory reset.
+        Say which lights are on. That saves a round of basic questions.
+      </p>
+
+      <h2 class="guide-h2"><Icon name="help-circle" size={16} />FAQ</h2>
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <div class="faq-item">
+            <h3 class="faq-q">{item.question}</h3>
+            <p class="faq-a">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="guide-related">
+        <h3 class="guide-related-title">Related guides</h3>
+        <ul class="guide-related-list">
+          <li>
+            <a href="/guides/airtel-wifi-not-working/"
+              ><Icon name="arrow-right" size={14} />Airtel WiFi not working? Fixes for Xstream Fiber</a
+            >
+          </li>
+          <li>
+            <a href="/guides/wifi-connected-no-internet/"
+              ><Icon name="arrow-right" size={14} />WiFi connected but no internet: 8 fixes that work</a
+            >
+          </li>
+          <li>
+            <a href="/guides/jio-wifi-not-working/"
+              ><Icon name="arrow-right" size={14} />Jio WiFi not working? Fixes for JioFiber and AirFiber</a
+            >
+          </li>
+          <li>
+            <a href="/guides/jiofi-not-working/"
+              ><Icon name="arrow-right" size={14} />JioFi not working? Fixes for connected but no internet</a
+            >
+          </li>
+          <li>
+            <a href="/guides/jio-fiber-router-lights/"
+              ><Icon name="arrow-right" size={14} />JioFiber router lights meaning: Power, PON, LOS, Internet</a
+            >
+          </li>
+          <li>
+            <a href="/projects/wifi-hammer/"><Icon name="arrow-right" size={14} />WiFi Hammer Chrome extension</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .guide-page {
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+
+  .guide-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0.5rem 0 1.5rem 0;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .guide-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .guide-lead {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  .guide-content p {
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  .guide-content ul {
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  .guide-content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .guide-content code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    background: var(--surface);
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+  }
+
+  .guide-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .guide-content a:hover {
+    color: var(--accent-2);
+  }
+
+  .guide-h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+  }
+
+  .guide-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+  }
+
+  .guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .guide-table th,
+  .guide-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .guide-table thead th {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    background: var(--surface);
+  }
+
+  .guide-table tbody th {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    width: 6.5rem;
+  }
+
+  .guide-table tbody td {
+    color: var(--ink-2);
+  }
+
+  .guide-table tbody tr:last-child th,
+  .guide-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .faq-item {
+    padding: 1rem;
+    background: var(--surface);
+    border-radius: 0.5rem;
+  }
+
+  .faq-q {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: var(--ink);
+  }
+
+  .faq-a {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .guide-related {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border-radius: 0.5rem;
+  }
+
+  .guide-related-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    color: var(--ink);
+  }
+
+  .guide-related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .guide-related-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .guide-related-list a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .guide-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>
