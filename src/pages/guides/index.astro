@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import WifiHammerCta from "../../components/WifiHammerCta.astro";
 import Icon from "../../components/Icon.astro";
 
 const title = "WiFi troubleshooting guides by Aman Ranjan Verma";
@@ -55,6 +56,7 @@ const guides = [
         and stuck connections. Written by someone who got tired of rebooting the router every time 
         the internet stopped working.
       </p>
+      <WifiHammerCta slug="guides" />
     </div>
 
     <div class="guides-list">
@@ -77,10 +79,13 @@ const guides = [
         Airtel and Jio. It does not make your internet faster, it only wakes a connection that 
         says it is connected but will not load pages.
       </p>
-      <a class="hero-link primary" href="/projects/wifi-hammer/">
-        <Icon name="wifi" size={15} />About WiFi Hammer
-        <Icon name="arrow-right" size={13} class="hint" />
-      </a>
+      <div class="guides-related-actions">
+        <a class="hero-link primary" href="/projects/wifi-hammer/">
+          <Icon name="wifi" size={15} />About WiFi Hammer
+          <Icon name="arrow-right" size={13} class="hint" />
+        </a>
+        <WifiHammerCta slug="guides" />
+      </div>
     </div>
   </article>
 </BaseLayout>
@@ -187,6 +192,17 @@ const guides = [
 
   .guides-related a:not(.hero-link):hover {
     color: var(--accent-2);
+  }
+
+  .guides-related-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .guides-related-actions :global(.wifi-hammer-cta) {
+    margin: 0;
   }
 
   @media (max-width: 640px) {

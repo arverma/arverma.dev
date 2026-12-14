@@ -1,11 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideBreadcrumb from "../../components/GuideBreadcrumb.astro";
+import WifiHammerCta from "../../components/WifiHammerCta.astro";
 import Icon from "../../components/Icon.astro";
+import { guideBreadcrumbJsonLd } from "../../lib/guideBreadcrumbs";
 
 const title = "Airtel WiFi red light blinking? LOS fix for Xstream Fiber";
 const description = "Red LOS light on your Airtel Xstream Fiber router means no fiber signal. Check the cable, restart in the right order, and know when to call Airtel.";
 const pageUrl = "https://arverma.dev/guides/airtel-wifi-not-working/";
+const guideSlug = "airtel-wifi-not-working";
+const breadcrumbName = "Airtel WiFi not working";
 
 const faqItems = [
   {
@@ -14,11 +18,11 @@ const faqItems = [
   },
   {
     question: "What does the LOS light mean on my Airtel router?",
-    answer: "LOS stands for Loss of Signal. If the LOS light is red or blinking, the fiber cable is disconnected or damaged. Check the cable at the back of the router and where it enters your home.",
+    answer: "LOS stands for Loss of Signal. A red or blinking red LOS light means the router is not getting a fiber signal. Seat the fiber cable firmly at the router and where it enters your home, then restart and wait for the lights to settle.",
   },
   {
     question: "What does the red light on my Airtel WiFi router mean?",
-    answer: "It is the LOS (Loss of Signal) light. Red or blinking means the router gets no signal on the fiber line, usually a loose or damaged cable or an outage in your area.",
+    answer: "It is usually the LOS (Loss of Signal) light. Red or blinking means the router gets no signal on the fiber line, often a loose or damaged cable or an outage in your area. Check the cable first, then call Airtel if it stays red.",
   },
   {
     question: "My Airtel router shows a red light but WiFi is connected. Why no internet?",
@@ -47,15 +51,7 @@ const jsonLd = [
     url: pageUrl,
     dateModified: "2026-11-26",
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
-      { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
-      { "@type": "ListItem", position: 3, name: "Airtel WiFi not working", item: pageUrl },
-    ],
-  },
+  guideBreadcrumbJsonLd(breadcrumbName, pageUrl),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -73,15 +69,17 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <article class="section guide-page">
-    <GuideBreadcrumb current="Airtel WiFi not working" />
+    <GuideBreadcrumb current={breadcrumbName} />
     <p class="section-label"><Icon name="book-open" size={14} />Guide</p>
     <h1 class="guide-title">Airtel WiFi red light or not working? Fixes for Xstream Fiber</h1>
     
     <div class="guide-content">
       <p class="guide-lead">
-        Your Airtel Xstream Fiber WiFi shows connected, but nothing loads. This happens when the connection goes idle, 
-        the router loses sync with the network, or there is a fiber link issue. Here is what to check, in order.
+        A red or blinking red LOS light on an Airtel Xstream Fiber router means the fiber link is down.
+        The router can still broadcast WiFi, so your phone may show connected while pages will not load.
+        First, seat the fiber cable firmly at the router and at the wall, then restart the router and wait for the lights to settle.
       </p>
+      <WifiHammerCta slug={guideSlug} />
 
       <h2 class="guide-h2" id="check-the-los-light"><Icon name="activity" size={16} />Red or blinking LOS light on the Airtel router</h2>
       <p>
@@ -167,6 +165,12 @@ const jsonLd = [
           </div>
         ))}
       </div>
+
+      <WifiHammerCta slug={guideSlug} />
+      <p>
+        More WiFi fixes on the <a href="/guides/">guides hub</a>.
+        Project page: <a href="/projects/wifi-hammer/">WiFi Hammer</a>.
+      </p>
 
       <div class="guide-related">
         <h3 class="guide-related-title">Related guides</h3>

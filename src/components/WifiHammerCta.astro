@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  /** Guide slug used for utm_campaign, e.g. airtel-wifi-not-working */
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const href = `https://chromewebstore.google.com/detail/wifi-hammer/dbphaafiokokiaocpcnfakompafjoddj?utm_source=arverma.dev&utm_medium=guide&utm_campaign=${encodeURIComponent(slug)}`;
+---
+
+<p class="wifi-hammer-cta">
+  <a class="hero-link primary" href={href} target="_blank" rel="noopener noreferrer">
+    <Icon name="wifi" size={15} />Add WiFi Hammer to Chrome (free)
+    <Icon name="arrow-up-right" size={13} class="hint" />
+    <span class="sr-only"> (opens in new tab)</span>
+  </a>
+</p>
+
+<style>
+  .wifi-hammer-cta {
+    margin: 1.25rem 0 1.5rem;
+  }
+</style>

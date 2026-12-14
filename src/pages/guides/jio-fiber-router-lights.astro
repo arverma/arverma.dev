@@ -1,12 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideBreadcrumb from "../../components/GuideBreadcrumb.astro";
+import WifiHammerCta from "../../components/WifiHammerCta.astro";
 import Icon from "../../components/Icon.astro";
+import { guideBreadcrumbJsonLd } from "../../lib/guideBreadcrumbs";
 
 const title = "JioFiber router lights meaning: Power, PON, LOS, Internet";
 const description =
   "What JioFiber router lights mean for Power, PON, LOS and Internet, plus what to do when a light is off, red or blinking.";
 const pageUrl = "https://arverma.dev/guides/jio-fiber-router-lights/";
+const guideSlug = "jio-fiber-router-lights";
+const breadcrumbName = "JioFiber router lights";
 
 const faqItems = [
   {
@@ -76,15 +80,7 @@ const jsonLd = [
       text: step.text,
     })),
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
-      { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
-      { "@type": "ListItem", position: 3, name: "JioFiber router lights", item: pageUrl },
-    ],
-  },
+  guideBreadcrumbJsonLd(breadcrumbName, pageUrl),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -102,7 +98,7 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <article class="section guide-page">
-    <GuideBreadcrumb current="JioFiber router lights" />
+    <GuideBreadcrumb current={breadcrumbName} />
     <p class="section-label"><Icon name="book-open" size={14} />Guide</p>
     <h1 class="guide-title">JioFiber router lights meaning: Power, PON, LOS, Internet</h1>
 
@@ -112,6 +108,7 @@ const jsonLd = [
         Newer home gateways often use one status LED that goes red, green blinking, then green stable.
         Read the labels on your unit first, then use the table below as a usual guide.
       </p>
+      <WifiHammerCta slug={guideSlug} />
 
       <h2 class="guide-h2" id="lights-table"><Icon name="activity" size={16} />Lights table</h2>
       <p>
@@ -244,6 +241,12 @@ const jsonLd = [
           </div>
         ))}
       </div>
+
+      <WifiHammerCta slug={guideSlug} />
+      <p>
+        More WiFi fixes on the <a href="/guides/">guides hub</a>.
+        Project page: <a href="/projects/wifi-hammer/">WiFi Hammer</a>.
+      </p>
 
       <div class="guide-related">
         <h3 class="guide-related-title">Related guides</h3>
