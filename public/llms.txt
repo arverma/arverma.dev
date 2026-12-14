@@ -33,7 +33,7 @@ Aman Ranjan Verma, Senior Data Engineer at QuillBot. Editor of Towards Data Engi
 - Medium: https://amanranjanverma.medium.com/
 - DEV: https://dev.to/amanranjanverma
 - Hashnode: https://arverma.hashnode.dev
-- X (Twitter): https://x.com/100pebhari
+- X (Twitter): https://x.com/amanrajanverma
 - Chrome Web Store: https://chromewebstore.google.com/detail/wifi-hammer-fix-airteljio/dbphaafiokokiaocpcnfakompafjoddj
 - Towards Data Engineering site: https://tde.arverma.dev
 - ConText Editor: https://editor.arverma.dev

@@ -8,7 +8,7 @@ export const profile = {
     githubRepos: "https://github.com/arverma?tab=repositories",
     linkedin: "https://www.linkedin.com/in/ar-verma/",
     medium: MEDIUM_URL,
-    x: "https://x.com/100pebhari",
+    x: "https://x.com/amanrajanverma",
     devto: "https://dev.to/amanranjanverma",
     hashnode: "https://arverma.hashnode.dev",
   },

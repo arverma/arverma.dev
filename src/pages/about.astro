@@ -6,19 +6,28 @@ import { profile } from "../content/profile";
 const title = "About Aman Ranjan Verma, Senior Data Engineer";
 const description = "Aman Ranjan Verma is a senior data engineer at QuillBot. He builds data and AI platforms, writes about them and edits Towards Data Engineering.";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
-    { "@type": "ListItem", position: 2, name: "About", item: "https://arverma.dev/about/" },
-  ],
-};
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@id": "https://arverma.dev/#person",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
+      { "@type": "ListItem", position: 2, name: "About", item: "https://arverma.dev/about/" },
+    ],
+  },
+];
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <article class="section about-page">
-    <h1 class="section-label"><Icon name="user" size={14} />About</h1>
+    <h1 class="section-label"><Icon name="user" size={14} />About {profile.name}</h1>
     <div class="about-content">
       <p>
         I am a senior data engineer at QuillBot, where I build data and AI platforms that serve millions of users. 
