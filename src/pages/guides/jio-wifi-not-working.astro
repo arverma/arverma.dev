@@ -1,11 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideBreadcrumb from "../../components/GuideBreadcrumb.astro";
+import WifiHammerCta from "../../components/WifiHammerCta.astro";
 import Icon from "../../components/Icon.astro";
+import { guideBreadcrumbJsonLd } from "../../lib/guideBreadcrumbs";
 
 const title = "Jio WiFi not working? Fixes for JioFiber and AirFiber";
 const description = "Jio WiFi shows connected but nothing loads? Step by step fixes for JioFiber, AirFiber and JioFi, plus a one click Chrome option.";
 const pageUrl = "https://arverma.dev/guides/jio-wifi-not-working/";
+const guideSlug = "jio-wifi-not-working";
+const breadcrumbName = "Jio WiFi not working";
 
 const faqItems = [
   {
@@ -36,15 +40,7 @@ const faqItems = [
 ];
 
 const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
-      { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
-      { "@type": "ListItem", position: 3, name: "Jio WiFi not working", item: pageUrl },
-    ],
-  },
+  guideBreadcrumbJsonLd(breadcrumbName, pageUrl),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -62,7 +58,7 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <article class="section guide-page">
-    <GuideBreadcrumb current="Jio WiFi not working" />
+    <GuideBreadcrumb current={breadcrumbName} />
     <p class="section-label"><Icon name="book-open" size={14} />Guide</p>
     <h1 class="guide-title">Jio WiFi not working? Fixes for JioFiber and AirFiber</h1>
     
@@ -71,6 +67,7 @@ const jsonLd = [
         Your Jio WiFi says connected, but pages will not load. This happens on JioFiber, JioAirFiber and JioFi when 
         the connection goes idle or the router loses sync with the network. Here is what to check, in order.
       </p>
+      <WifiHammerCta slug={guideSlug} />
 
       <h2 class="guide-h2"><Icon name="info" size={16} />JioFiber vs AirFiber vs JioFi</h2>
       <p>
@@ -167,6 +164,12 @@ const jsonLd = [
           </div>
         ))}
       </div>
+
+      <WifiHammerCta slug={guideSlug} />
+      <p>
+        More WiFi fixes on the <a href="/guides/">guides hub</a>.
+        Project page: <a href="/projects/wifi-hammer/">WiFi Hammer</a>.
+      </p>
 
       <div class="guide-related">
         <h3 class="guide-related-title">Related guides</h3>

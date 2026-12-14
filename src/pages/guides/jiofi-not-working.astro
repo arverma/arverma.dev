@@ -1,12 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideBreadcrumb from "../../components/GuideBreadcrumb.astro";
+import WifiHammerCta from "../../components/WifiHammerCta.astro";
 import Icon from "../../components/Icon.astro";
+import { guideBreadcrumbJsonLd } from "../../lib/guideBreadcrumbs";
 
 const title = "JioFi not working? Fixes for connected but no internet";
 const description =
   "JioFi shows connected but nothing loads? Check battery, SIM, signal, data balance, admin page, restart vs reset, and when to call Jio.";
 const pageUrl = "https://arverma.dev/guides/jiofi-not-working/";
+const guideSlug = "jiofi-not-working";
+const breadcrumbName = "JioFi not working";
 
 const faqItems = [
   {
@@ -76,15 +80,7 @@ const jsonLd = [
       text: step.text,
     })),
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
-      { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
-      { "@type": "ListItem", position: 3, name: "JioFi not working", item: pageUrl },
-    ],
-  },
+  guideBreadcrumbJsonLd(breadcrumbName, pageUrl),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -102,7 +98,7 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <article class="section guide-page">
-    <GuideBreadcrumb current="JioFi not working" />
+    <GuideBreadcrumb current={breadcrumbName} />
     <p class="section-label"><Icon name="book-open" size={14} />Guide</p>
     <h1 class="guide-title">JioFi not working? Fixes for connected but no internet</h1>
 
@@ -111,6 +107,7 @@ const jsonLd = [
         Your phone joins the JioFi hotspot, but pages will not load. Start with battery, SIM, signal and data balance.
         Then restart. Factory reset only if you still cannot get online or you forgot the passwords.
       </p>
+      <WifiHammerCta slug={guideSlug} />
       <p>
         On a home fiber router instead of a pocket hotspot, use the
         <a href="/guides/jio-wifi-not-working/">Jio WiFi not working guide</a>.
@@ -216,6 +213,12 @@ const jsonLd = [
           </div>
         ))}
       </div>
+
+      <WifiHammerCta slug={guideSlug} />
+      <p>
+        More WiFi fixes on the <a href="/guides/">guides hub</a>.
+        Project page: <a href="/projects/wifi-hammer/">WiFi Hammer</a>.
+      </p>
 
       <div class="guide-related">
         <h3 class="guide-related-title">Related guides</h3>

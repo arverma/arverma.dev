@@ -1,12 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GuideBreadcrumb from "../../components/GuideBreadcrumb.astro";
+import WifiHammerCta from "../../components/WifiHammerCta.astro";
 import Icon from "../../components/Icon.astro";
+import { guideBreadcrumbJsonLd } from "../../lib/guideBreadcrumbs";
 
 const title = "How to reset Airtel Xstream Fiber router (and what the lights mean)";
 const description =
   "Restart vs factory reset for Airtel Xstream Fiber, safe restart order, pin-hole reset, and what each front-panel light means.";
 const pageUrl = "https://arverma.dev/guides/airtel-router-reset/";
+const guideSlug = "airtel-router-reset";
+const breadcrumbName = "Airtel router reset";
 
 const faqItems = [
   {
@@ -76,15 +80,7 @@ const jsonLd = [
       text: step.text,
     })),
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://arverma.dev/" },
-      { "@type": "ListItem", position: 2, name: "Guides", item: "https://arverma.dev/guides/" },
-      { "@type": "ListItem", position: 3, name: "Airtel router reset", item: pageUrl },
-    ],
-  },
+  guideBreadcrumbJsonLd(breadcrumbName, pageUrl),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -102,7 +98,7 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <article class="section guide-page">
-    <GuideBreadcrumb current="Airtel router reset" />
+    <GuideBreadcrumb current={breadcrumbName} />
     <p class="section-label"><Icon name="book-open" size={14} />Guide</p>
     <h1 class="guide-title">How to reset Airtel Xstream Fiber router (and what the lights mean)</h1>
 
@@ -112,6 +108,7 @@ const jsonLd = [
         This guide covers when to restart, when to factory reset, what the front lights mean,
         and what to do if the router will not power on.
       </p>
+      <WifiHammerCta slug={guideSlug} />
 
       <h2 class="guide-h2" id="restart-vs-reset"><Icon name="wrench" size={16} />Restart vs factory reset</h2>
       <p>
@@ -246,6 +243,12 @@ const jsonLd = [
           </div>
         ))}
       </div>
+
+      <WifiHammerCta slug={guideSlug} />
+      <p>
+        More WiFi fixes on the <a href="/guides/">guides hub</a>.
+        Project page: <a href="/projects/wifi-hammer/">WiFi Hammer</a>.
+      </p>
 
       <div class="guide-related">
         <h3 class="guide-related-title">Related guides</h3>
