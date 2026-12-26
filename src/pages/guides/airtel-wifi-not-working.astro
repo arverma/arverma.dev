@@ -6,7 +6,8 @@ import Icon from "../../components/Icon.astro";
 import { guideBreadcrumbJsonLd } from "../../lib/guideBreadcrumbs";
 
 const title = "Airtel WiFi red light blinking? LOS fix for Xstream Fiber";
-const description = "Red LOS light on your Airtel Xstream Fiber router means no fiber signal. Check the cable, restart in the right order, and know when to call Airtel.";
+const description =
+  "Red LOS light or Airtel WiFi connected but no internet? Check the fiber cable, restart in order, check your plan in Airtel Thanks, and know when to call Airtel.";
 const pageUrl = "https://arverma.dev/guides/airtel-wifi-not-working/";
 const guideSlug = "airtel-wifi-not-working";
 const breadcrumbName = "Airtel WiFi not working";
@@ -14,31 +15,49 @@ const breadcrumbName = "Airtel WiFi not working";
 const faqItems = [
   {
     question: "Why does my Airtel WiFi say connected but nothing loads?",
-    answer: "This usually happens when the router goes idle, the fiber link is down, or your plan has expired. Check the LOS light on the router. If it is red, the fiber cable is disconnected.",
+    answer:
+      "This usually happens when the router goes idle, the fiber link is down, or your plan has expired. Check the LOS light on the router. If it is red, the fiber cable is disconnected.",
   },
   {
     question: "What does the LOS light mean on my Airtel router?",
-    answer: "LOS stands for Loss of Signal. A red or blinking red LOS light means the router is not getting a fiber signal. Seat the fiber cable firmly at the router and where it enters your home, then restart and wait for the lights to settle.",
+    answer:
+      "LOS stands for Loss of Signal. A red or blinking red LOS light means the router is not getting a fiber signal. Seat the fiber cable firmly at the router and where it enters your home, then restart and wait for the lights to settle.",
   },
   {
     question: "What does the red light on my Airtel WiFi router mean?",
-    answer: "It is usually the LOS (Loss of Signal) light. Red or blinking means the router gets no signal on the fiber line, often a loose or damaged cable or an outage in your area. Check the cable first, then call Airtel if it stays red.",
+    answer:
+      "It is usually the LOS (Loss of Signal) light. Red or blinking means the router gets no signal on the fiber line, often a loose or damaged cable or an outage in your area. Check the cable first, then call Airtel if it stays red.",
   },
   {
     question: "My Airtel router shows a red light but WiFi is connected. Why no internet?",
-    answer: "WiFi only links your phone to the router. With LOS red, the router itself has no internet, so check the fiber cable and then call Airtel.",
+    answer:
+      "WiFi only links your phone to the router. With LOS red, the router itself has no internet, so check the fiber cable and then call Airtel.",
+  },
+  {
+    question:
+      "My Airtel WiFi is connected but pages are not loading on only one device. What should I do?",
+    answer:
+      "The problem is that device, not the line. Forget the WiFi network on it, join again, and restart the device. If other devices also cannot load pages, follow the steps above.",
+  },
+  {
+    question: "Airtel WiFi connected but no internet after recharge. How long to wait?",
+    answer:
+      "It can take 5 to 10 minutes after payment. If it still does not work, restart the router and wait 2 minutes.",
   },
   {
     question: "How do I check my Airtel Xstream Fiber plan status?",
-    answer: "Open the Airtel Thanks app, go to your Xstream Fiber connection, and check the plan details. If your bill is overdue or your plan has expired, pay or recharge in the app.",
+    answer:
+      "Open the Airtel Thanks app, go to your Xstream Fiber connection, and check the plan details. If your bill is overdue or your plan has expired, pay or recharge in the app.",
   },
   {
     question: "What is the difference between Airtel Xstream Fiber and V-Fiber?",
-    answer: "Xstream Fiber is the current branding for Airtel's fiber broadband service. V-Fiber was the old name. They are the same product. If you have V-Fiber, these steps still apply.",
+    answer:
+      "Xstream Fiber is the current branding for Airtel's fiber broadband service. V-Fiber was the old name. They are the same product. If you have V-Fiber, these steps still apply.",
   },
   {
     question: "Will WiFi Hammer work with Airtel Xstream Fiber?",
-    answer: "Yes. WiFi Hammer works with any broadband or router, including Airtel Xstream Fiber. It wakes a stuck connection when pages will not load even though WiFi says connected.",
+    answer:
+      "Yes. WiFi Hammer works with any broadband or router, including Airtel Xstream Fiber. It wakes a stuck connection when pages will not load even though WiFi says connected.",
   },
 ];
 
@@ -49,7 +68,7 @@ const jsonLd = [
     name: title,
     description,
     url: pageUrl,
-    dateModified: "2026-11-26",
+    dateModified: "2026-12-26",
   },
   guideBreadcrumbJsonLd(breadcrumbName, pageUrl),
   {
@@ -76,8 +95,9 @@ const jsonLd = [
     <div class="guide-content">
       <p class="guide-lead">
         A red or blinking red LOS light on an Airtel Xstream Fiber router means the fiber link is down.
-        The router can still broadcast WiFi, so your phone may show connected while pages will not load.
+        The router can still broadcast WiFi, so your phone may show Airtel WiFi connected but no internet.
         First, seat the fiber cable firmly at the router and at the wall, then restart the router and wait for the lights to settle.
+        If the lights look normal, check whether one device is affected or all of them, then work through the steps below.
       </p>
       <WifiHammerCta slug={guideSlug} />
 
@@ -90,6 +110,18 @@ const jsonLd = [
         Check the fiber cable at the back of the router. It should be firmly plugged in. If it is loose, push it in 
         until you hear a click. Also check where the fiber cable enters your home. If everything looks fine but the 
         LOS light is still red, call Airtel support.
+      </p>
+
+      <h2 class="guide-h2" id="one-device-or-all"><Icon name="users" size={16} />Check one device or all devices</h2>
+      <p>
+        Try opening a website on another phone or laptop on the same WiFi.
+        If only one device has no internet, the problem is that device. Forget the WiFi network on it, join again, and restart the device.
+      </p>
+      <p>
+        If no device can load pages, the problem is the router or the Airtel line. Keep reading.
+      </p>
+      <p>
+        You can also try one device on a LAN cable. If the cable works but WiFi does not, the problem is the WiFi, not the Airtel line.
       </p>
 
       <h2 class="guide-h2"><Icon name="smartphone" size={16} />Check plan and balance in Airtel Thanks</h2>
@@ -152,8 +184,8 @@ const jsonLd = [
         <li>Visit the <a href="https://www.airtel.in/broadband/contact-us" target="_blank" rel="noopener noreferrer">Airtel Contact Us page<span class="sr-only"> (opens in new tab)</span></a>.</li>
       </ul>
       <p>
-        When you call, tell them your router lights are on but you cannot load any pages. They can reset your connection 
-        from their side or schedule a technician visit.
+        When you call, tell them your WiFi shows connected but no pages load, and what the router lights look like.
+        They can reset your connection from their side or schedule a technician visit.
       </p>
 
       <h2 class="guide-h2"><Icon name="help-circle" size={16} />FAQ</h2>
