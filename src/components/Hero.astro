@@ -6,7 +6,19 @@ import Icon from "./Icon.astro";
 
 <section class="hero">
   <div class="hero-top">
-    <img class="hero-avatar" src={withBase("stickers/me.png")} alt={`Illustrated portrait of ${profile.name}`} width="88" height="88" />
+    <picture>
+      <source type="image/avif" srcset={withBase("stickers/me.avif")} />
+      <source type="image/webp" srcset={withBase("stickers/me.webp")} />
+      <img
+        class="hero-avatar"
+        src={withBase("stickers/me.png")}
+        alt={`Illustrated portrait of ${profile.name}`}
+        width="88"
+        height="88"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
     <div>
       <h1 class="hero-name">{profile.name}</h1>
       <p class="hero-subtitle">Data engineer building data and AI platforms. Also written as Aman Verma.</p>
